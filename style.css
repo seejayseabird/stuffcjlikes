@@ -139,9 +139,11 @@ h1 {
   display: block;
   width: calc(100% + 2.3rem);
   margin: 0 -1.15rem 0.9rem;
-  height: 160px;
-  object-fit: cover;
-  background: var(--khaki);
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: contain;
+  object-position: center;
+  background: var(--khaki-light);
 }
 
 .card-title {
