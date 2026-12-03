@@ -50,9 +50,11 @@ assert.ok(live.length >= 1, "links.json should not be empty");
 assert.ok(live.every((item) => !String(item.title).startsWith("Example:")), "example entries should be gone");
 assert.deepStrictEqual(lib.uniqueCategories(live), ["Watches"]);
 const watches = lib.sortLinks(lib.filterByCategory(live, "Watches"));
-assert.strictEqual(watches[0].title, "Timex Marlin Jet Quartz Chronograph 40mm Leather Strap Watch");
-assert.strictEqual(watches[1].title, "Timex Marlin Jet Chronograph 40mm Stainless Steel Bracelet Watch");
-assert.strictEqual(watches.length, 2);
+assert.deepStrictEqual(watches.map((x) => x.title), [
+  "Peanuts x Q Timex GMT 38mm Stainless Steel Bracelet Watch",
+  "Timex Marlin Jet Quartz Chronograph 40mm Leather Strap Watch",
+  "Timex Marlin Jet Chronograph 40mm Stainless Steel Bracelet Watch",
+]);
 assert.ok(watches.every((item) => item.image && item.note && item.category === "Watches"));
 
 console.log("All sort and category tests passed.");

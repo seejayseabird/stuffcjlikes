@@ -1,4 +1,4 @@
-# stuffcjlikes
+# Stuff C.J. Likes
 
 A simple website of links C.J. likes. Links are divided into clickable categories. Inside each category, the newest link is shown first.
 
