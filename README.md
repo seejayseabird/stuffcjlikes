@@ -39,9 +39,9 @@ You can delete the example entries (the ones whose titles start with `Example:`)
 
 Just use a new category name in `links.json`. You do not need to edit any other file. A new tab will appear automatically.
 
-Category tabs are also links. Clothes is `#clothes`, Outdoors is `#outdoors`, and everything together is `#all`. You can send someone a category directly, for example:
+Category tabs are also links. Ampersands in a name are fine: "Boots & Shoes" becomes `#boots-shoes`. Watches is `#watches`, and everything together is `#all`. You can send someone a category directly, for example:
 
-https://seejayseabird.github.io/stuffcjlikes/#clothes
+https://seejayseabird.github.io/stuffcjlikes/#boots-shoes
 
 ## Local preview
 

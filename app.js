@@ -68,6 +68,16 @@
         return cat;
       }
     }
+    // Unique prefix: #boots still opens "Boots & Shoes" (#boots-shoes)
+    var needle = categorySlug(decoded) || raw;
+    var prefixMatches = [];
+    for (var j = 0; j < categories.length; j++) {
+      var s = categorySlug(categories[j]);
+      if (needle && s.indexOf(needle + "-") === 0) {
+        prefixMatches.push(categories[j]);
+      }
+    }
+    if (prefixMatches.length === 1) return prefixMatches[0];
     return "All";
   }
 
@@ -168,7 +178,7 @@
   }
 
   function start(options) {
-    var dataUrl = (options && options.dataUrl) || "links.json?v=202612030559";
+    var dataUrl = (options && options.dataUrl) || "links.json?v=202612030610";
     var status = document.getElementById("status");
     var cards = document.getElementById("cards");
 
@@ -208,6 +218,7 @@
     filterByCategory: filterByCategory,
     categorySlug: categorySlug,
     categoryFromHash: categoryFromHash,
+    escapeHtml: escapeHtml,
     formatDate: formatDate,
     domainOf: domainOf,
     start: start,
