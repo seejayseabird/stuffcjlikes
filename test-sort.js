@@ -26,9 +26,14 @@ assert.deepStrictEqual(
 assert.deepStrictEqual(lib.uniqueCategories(sample), ["Clothes", "Outdoors"]);
 assert.strictEqual(lib.filterByCategory(sample, "All").length, 4);
 assert.strictEqual(lib.categorySlug("Outdoor Gear"), "outdoor-gear");
+assert.strictEqual(lib.categorySlug("Boots & Shoes"), "boots-shoes");
+assert.strictEqual(lib.escapeHtml("Boots & Shoes"), "Boots &amp; Shoes");
 assert.strictEqual(lib.categoryFromHash("#clothes", ["Clothes", "Outdoors"]), "Clothes");
 assert.strictEqual(lib.categoryFromHash("#all", ["Clothes", "Outdoors"]), "All");
 assert.strictEqual(lib.categoryFromHash("", ["Clothes", "Outdoors"]), "All");
+assert.strictEqual(lib.categoryFromHash("#boots-shoes", ["Watches", "Boots & Shoes"]), "Boots & Shoes");
+assert.strictEqual(lib.categoryFromHash("#boots", ["Watches", "Boots & Shoes"]), "Boots & Shoes");
+assert.strictEqual(lib.categoryFromHash("#Boots%20%26%20Shoes", ["Watches", "Boots & Shoes"]), "Boots & Shoes");
 assert.strictEqual(lib.domainOf("https://www.barbour.com/jackets"), "barbour.com");
 assert.strictEqual(lib.formatDate("2026-12-01"), "Dec 1, 2026");
 
@@ -48,10 +53,11 @@ assert.strictEqual(lib.filterByCategory(one, "Clothes").length, 0);
 const live = JSON.parse(fs.readFileSync("links.json", "utf8"));
 assert.ok(live.length >= 1, "links.json should not be empty");
 assert.ok(live.every((item) => !String(item.title).startsWith("Example:")), "example entries should be gone");
-assert.deepStrictEqual(lib.uniqueCategories(live), ["Watches", "Boots"]);
+assert.deepStrictEqual(lib.uniqueCategories(live), ["Watches", "Boots & Shoes"]);
 const tabNames = ["All"].concat(lib.uniqueCategories(live));
-assert.ok(tabNames.includes("Boots"), "Boots tab should appear automatically from the data");
-assert.strictEqual(lib.categoryFromHash("#boots", ["Watches", "Boots"]), "Boots");
+assert.ok(tabNames.includes("Boots & Shoes"), "Boots & Shoes tab should appear automatically from the data");
+assert.strictEqual(lib.categoryFromHash("#boots", ["Watches", "Boots & Shoes"]), "Boots & Shoes");
+assert.strictEqual(lib.categoryFromHash("#boots-shoes", ["Watches", "Boots & Shoes"]), "Boots & Shoes");
 const watches = lib.sortLinks(lib.filterByCategory(live, "Watches"));
 assert.deepStrictEqual(watches.map((x) => x.title), [
   "Hamilton Khaki Field Quartz 38mm",
@@ -62,7 +68,7 @@ assert.deepStrictEqual(watches.map((x) => x.title), [
 assert.ok(watches.every((item) => item.note && item.category === "Watches"));
 assert.ok(watches.filter((item) => item.title.includes("Timex")).every((item) => item.image));
 assert.ok(watches[0].image, "Hamilton should have a local product photo");
-const boots = lib.sortLinks(lib.filterByCategory(live, "Boots"));
+const boots = lib.sortLinks(lib.filterByCategory(live, "Boots & Shoes"));
 assert.deepStrictEqual(boots.map((x) => x.title), [
   "Alden Indy Boot D7913HC - Natural, Commando Sole",
   "Rancourt Acadia Chukka - Natural Chromexcel",
@@ -70,7 +76,7 @@ assert.deepStrictEqual(boots.map((x) => x.title), [
   "Tecovas The Earl Roper Boot - Brown Ostrich Full Quill",
 ]);
 assert.strictEqual(boots[0].note, "$778 at The Shoe Mart");
-assert.ok(boots.every((item) => item.image && item.category === "Boots"));
+assert.ok(boots.every((item) => item.image && item.category === "Boots & Shoes"));
 assert.strictEqual(lib.sortLinks(live)[0].title, boots[0].title, "newest/last-in-file should lead All");
 
 console.log("All sort and category tests passed.");
