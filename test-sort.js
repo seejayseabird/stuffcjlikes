@@ -64,10 +64,11 @@ assert.ok(watches.filter((item) => item.title.includes("Timex")).every((item) =>
 assert.ok(!watches[0].image);
 const boots = lib.sortLinks(lib.filterByCategory(live, "Boots"));
 assert.deepStrictEqual(boots.map((x) => x.title), [
+  "Rancourt Acadia Chukka - Natural Chromexcel",
   "Lucchese Sunset Roper Boot - Tan Goat",
   "Tecovas The Earl Roper Boot - Brown Ostrich Full Quill",
 ]);
-assert.strictEqual(boots[0].note, "$645 at Lucchese");
+assert.strictEqual(boots[0].note, "$368 at Rancourt");
 assert.ok(boots.every((item) => item.image && item.category === "Boots"));
 assert.strictEqual(lib.sortLinks(live)[0].title, boots[0].title, "newest/last-in-file should lead All");
 
