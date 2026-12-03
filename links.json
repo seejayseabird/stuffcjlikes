@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Example: Patagonia",
+    "url": "https://www.patagonia.com",
+    "category": "Clothes",
+    "date": "2026-11-18",
+    "note": "Example entry so the Clothes category has something to show. Replace this with a real link."
+  },
+  {
+    "title": "Example: Barbour",
+    "url": "https://www.barbour.com",
+    "category": "Clothes",
+    "date": "2026-12-01",
+    "note": "Example entry. This one is dated later, so it should appear above Patagonia."
+  },
+  {
+    "title": "Example: REI",
+    "url": "https://www.rei.com",
+    "category": "Outdoors",
+    "date": "2026-11-20",
+    "note": "Example entry so the Outdoors category has something to show. Replace this with a real link."
+  },
+  {
+    "title": "Example: L.L.Bean",
+    "url": "https://www.llbean.com",
+    "category": "Outdoors",
+    "date": "2026-11-20",
+    "note": "Example entry with the same date as REI. Because it comes later in this file, it should appear first."
+  }
+]
