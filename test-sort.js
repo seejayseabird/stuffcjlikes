@@ -63,10 +63,12 @@ assert.ok(watches.every((item) => item.note && item.category === "Watches"));
 assert.ok(watches.filter((item) => item.title.includes("Timex")).every((item) => item.image));
 assert.ok(!watches[0].image);
 const boots = lib.sortLinks(lib.filterByCategory(live, "Boots"));
-assert.strictEqual(boots.length, 1);
-assert.strictEqual(boots[0].title, "Tecovas The Earl Roper Boot - Brown Ostrich Full Quill");
-assert.strictEqual(boots[0].note, "$625 at Tecovas");
-assert.ok(boots[0].image);
+assert.deepStrictEqual(boots.map((x) => x.title), [
+  "Lucchese Sunset Roper Boot - Tan Goat",
+  "Tecovas The Earl Roper Boot - Brown Ostrich Full Quill",
+]);
+assert.strictEqual(boots[0].note, "$645 at Lucchese");
+assert.ok(boots.every((item) => item.image && item.category === "Boots"));
 assert.strictEqual(lib.sortLinks(live)[0].title, boots[0].title, "newest/last-in-file should lead All");
 
 console.log("All sort and category tests passed.");
