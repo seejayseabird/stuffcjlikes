@@ -1,4 +1,5 @@
 const assert = require("assert");
+const fs = require("fs");
 const lib = require("./app.js");
 
 const sample = [
@@ -31,17 +32,27 @@ assert.strictEqual(lib.categoryFromHash("", ["Clothes", "Outdoors"]), "All");
 assert.strictEqual(lib.domainOf("https://www.barbour.com/jackets"), "barbour.com");
 assert.strictEqual(lib.formatDate("2026-12-01"), "Dec 1, 2026");
 
-const fs = require("fs");
-const seeded = JSON.parse(fs.readFileSync("links.json", "utf8"));
-assert.ok(seeded.every((item) => String(item.title).startsWith("Example:")));
-const clothes = lib.sortLinks(lib.filterByCategory(seeded, "Clothes"));
-assert.strictEqual(clothes[0].title, "Example: Barbour", "Barbour is newer and should lead Clothes");
-const outdoors = lib.sortLinks(lib.filterByCategory(seeded, "Outdoors"));
-assert.strictEqual(outdoors[0].title, "Example: L.L.Bean", "L.L.Bean is later in the file on the same date");
-const all = lib.sortLinks(seeded);
-assert.deepStrictEqual(
-  all.map((x) => x.title),
-  ["Example: Barbour", "Example: L.L.Bean", "Example: REI", "Example: Patagonia"]
-);
+// Single category / one entry should not look empty
+const one = [
+  { title: "Only watch", url: "https://timex.com/products/example", category: "Watches", date: "2026-12-03" },
+];
+assert.deepStrictEqual(lib.uniqueCategories(one), ["Watches"]);
+const oneSorted = lib.sortLinks(lib.filterByCategory(one, "Watches"));
+assert.strictEqual(oneSorted.length, 1);
+assert.strictEqual(oneSorted[0].title, "Only watch");
+assert.deepStrictEqual(lib.sortLinks(lib.filterByCategory(one, "All")).map((x) => x.title), ["Only watch"]);
+assert.strictEqual(lib.categoryFromHash("#watches", ["Watches"]), "Watches");
+assert.strictEqual(lib.categoryFromHash("#clothes", ["Watches"]), "All", "unknown hash falls back to All, not an empty category");
+assert.strictEqual(lib.filterByCategory(one, "Clothes").length, 0);
+
+const live = JSON.parse(fs.readFileSync("links.json", "utf8"));
+assert.ok(live.length >= 1, "links.json should not be empty");
+assert.ok(live.every((item) => !String(item.title).startsWith("Example:")), "example entries should be gone");
+assert.deepStrictEqual(lib.uniqueCategories(live), ["Watches"]);
+const watches = lib.sortLinks(lib.filterByCategory(live, "Watches"));
+assert.strictEqual(watches[0].title, "Timex Marlin Jet Quartz Chronograph 40mm Leather Strap Watch");
+assert.strictEqual(watches[1].title, "Timex Marlin Jet Chronograph 40mm Stainless Steel Bracelet Watch");
+assert.strictEqual(watches.length, 2);
+assert.ok(watches.every((item) => item.image && item.note && item.category === "Watches"));
 
 console.log("All sort and category tests passed.");

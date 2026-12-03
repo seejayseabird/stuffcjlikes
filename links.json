@@ -1,30 +1,18 @@
 [
   {
-    "title": "Example: Patagonia",
-    "url": "https://www.patagonia.com",
-    "category": "Clothes",
-    "date": "2026-11-18",
-    "note": "Example entry so the Clothes category has something to show. Replace this with a real link."
+    "title": "Timex Marlin Jet Chronograph 40mm Stainless Steel Bracelet Watch",
+    "url": "https://timex.com/products/marlin-jet-chronograph-40mm-stainless-steel-bracelet-watch-tw2y89800",
+    "category": "Watches",
+    "date": "2026-12-03",
+    "note": "$309 at Timex",
+    "image": "https://timex.com/cdn/shop/files/TW2Y89800_1e59bc6b-d299-4a48-a35f-50405bf017ee.png?v=1788205966"
   },
   {
-    "title": "Example: Barbour",
-    "url": "https://www.barbour.com",
-    "category": "Clothes",
-    "date": "2026-12-01",
-    "note": "Example entry. This one is dated later, so it should appear above Patagonia."
-  },
-  {
-    "title": "Example: REI",
-    "url": "https://www.rei.com",
-    "category": "Outdoors",
-    "date": "2026-11-20",
-    "note": "Example entry so the Outdoors category has something to show. Replace this with a real link."
-  },
-  {
-    "title": "Example: L.L.Bean",
-    "url": "https://www.llbean.com",
-    "category": "Outdoors",
-    "date": "2026-11-20",
-    "note": "Example entry with the same date as REI. Because it comes later in this file, it should appear first."
+    "title": "Timex Marlin Jet Quartz Chronograph 40mm Leather Strap Watch",
+    "url": "https://timex.com/products/marlin-jet-quartz-chronograph-40mm-leather-strap-watch-tw2y24700",
+    "category": "Watches",
+    "date": "2026-12-03",
+    "note": "$279 at Timex",
+    "image": "https://timex.com/cdn/shop/files/TW2Y24700.png?v=1793053628"
   }
 ]
