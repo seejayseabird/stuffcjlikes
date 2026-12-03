@@ -132,15 +132,22 @@ h1 {
 }
 
 .card.has-image {
-  padding-top: 0;
+  padding: 0 0 1.05rem;
+}
+
+.card.has-image .card-title,
+.card.has-image .note,
+.card.has-image .meta {
+  margin-left: 1.15rem;
+  margin-right: 1.15rem;
 }
 
 .card img {
   display: block;
-  width: calc(100% + 2.3rem);
-  margin: 0 -1.15rem 0.9rem;
+  width: 100%;
   height: auto;
-  aspect-ratio: 5 / 6;
+  max-height: 36rem;
+  margin: 0 0 0.9rem;
   object-fit: contain;
   object-position: center;
   background: var(--khaki-light);
