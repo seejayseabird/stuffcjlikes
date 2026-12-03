@@ -61,7 +61,7 @@ assert.deepStrictEqual(watches.map((x) => x.title), [
 ]);
 assert.ok(watches.every((item) => item.note && item.category === "Watches"));
 assert.ok(watches.filter((item) => item.title.includes("Timex")).every((item) => item.image));
-assert.ok(!watches[0].image);
+assert.ok(watches[0].image, "Hamilton should have a local product photo");
 const boots = lib.sortLinks(lib.filterByCategory(live, "Boots"));
 assert.deepStrictEqual(boots.map((x) => x.title), [
   "Alden Indy Boot D7913HC - Natural, Commando Sole",
