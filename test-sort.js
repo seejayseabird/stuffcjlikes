@@ -51,10 +51,13 @@ assert.ok(live.every((item) => !String(item.title).startsWith("Example:")), "exa
 assert.deepStrictEqual(lib.uniqueCategories(live), ["Watches"]);
 const watches = lib.sortLinks(lib.filterByCategory(live, "Watches"));
 assert.deepStrictEqual(watches.map((x) => x.title), [
+  "Hamilton Khaki Field Quartz 38mm",
   "Peanuts x Q Timex GMT 38mm Stainless Steel Bracelet Watch",
   "Timex Marlin Jet Quartz Chronograph 40mm Leather Strap Watch",
   "Timex Marlin Jet Chronograph 40mm Stainless Steel Bracelet Watch",
 ]);
-assert.ok(watches.every((item) => item.image && item.note && item.category === "Watches"));
+assert.ok(watches.every((item) => item.note && item.category === "Watches"));
+assert.ok(watches.filter((item) => item.title.includes("Timex")).every((item) => item.image));
+assert.ok(!watches[0].image);
 
 console.log("All sort and category tests passed.");
