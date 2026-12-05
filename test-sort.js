@@ -53,11 +53,14 @@ assert.strictEqual(lib.filterByCategory(one, "Clothes").length, 0);
 const live = JSON.parse(fs.readFileSync("links.json", "utf8"));
 assert.ok(live.length >= 1, "links.json should not be empty");
 assert.ok(live.every((item) => !String(item.title).startsWith("Example:")), "example entries should be gone");
-assert.deepStrictEqual(lib.uniqueCategories(live), ["Watches", "Boots & Shoes"]);
+assert.deepStrictEqual(lib.uniqueCategories(live), ["Watches", "Boots & Shoes", "Pants"]);
 const tabNames = ["All"].concat(lib.uniqueCategories(live));
 assert.ok(tabNames.includes("Boots & Shoes"), "Boots & Shoes tab should appear automatically from the data");
-assert.strictEqual(lib.categoryFromHash("#boots", ["Watches", "Boots & Shoes"]), "Boots & Shoes");
-assert.strictEqual(lib.categoryFromHash("#boots-shoes", ["Watches", "Boots & Shoes"]), "Boots & Shoes");
+assert.ok(tabNames.includes("Pants"), "Pants tab should appear automatically from the data");
+assert.strictEqual(lib.categorySlug("Pants"), "pants");
+assert.strictEqual(lib.categoryFromHash("#pants", ["Watches", "Boots & Shoes", "Pants"]), "Pants");
+assert.strictEqual(lib.categoryFromHash("#boots", ["Watches", "Boots & Shoes", "Pants"]), "Boots & Shoes");
+assert.strictEqual(lib.categoryFromHash("#boots-shoes", ["Watches", "Boots & Shoes", "Pants"]), "Boots & Shoes");
 const watches = lib.sortLinks(lib.filterByCategory(live, "Watches"));
 assert.deepStrictEqual(watches.map((x) => x.title), [
   "Hamilton Khaki Field Quartz 38mm",
@@ -77,6 +80,11 @@ assert.deepStrictEqual(boots.map((x) => x.title), [
 ]);
 assert.strictEqual(boots[0].note, "$778 at The Shoe Mart");
 assert.ok(boots.every((item) => item.image && item.category === "Boots & Shoes"));
-assert.strictEqual(lib.sortLinks(live)[0].title, boots[0].title, "newest/last-in-file should lead All");
+const pants = lib.sortLinks(lib.filterByCategory(live, "Pants"));
+assert.strictEqual(pants.length, 1);
+assert.strictEqual(pants[0].title, "Men's Organic Cotton Stretch Corduroy 5-Pocket Pants in Light Brown Cambridge");
+assert.strictEqual(pants[0].note, "$60 at Quince");
+assert.ok(pants[0].image);
+assert.strictEqual(lib.sortLinks(live)[0].title, pants[0].title, "newer date should lead All");
 
 console.log("All sort and category tests passed.");

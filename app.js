@@ -178,7 +178,7 @@
   }
 
   function start(options) {
-    var dataUrl = (options && options.dataUrl) || "links.json?v=202612030610";
+    var dataUrl = (options && options.dataUrl) || "links.json?v=202612050928";
     var status = document.getElementById("status");
     var cards = document.getElementById("cards");
 
