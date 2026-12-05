@@ -78,6 +78,14 @@
       }
     }
     if (prefixMatches.length === 1) return prefixMatches[0];
+    // Retired slugs: #pants still opens Clothing
+    var aliases = { pants: "clothing" };
+    var aliasSlug = aliases[needle];
+    if (aliasSlug) {
+      for (var k = 0; k < categories.length; k++) {
+        if (categorySlug(categories[k]) === aliasSlug) return categories[k];
+      }
+    }
     return "All";
   }
 
@@ -178,7 +186,7 @@
   }
 
   function start(options) {
-    var dataUrl = (options && options.dataUrl) || "links.json?v=202612050928";
+    var dataUrl = (options && options.dataUrl) || "links.json?v=202612050937";
     var status = document.getElementById("status");
     var cards = document.getElementById("cards");
 
