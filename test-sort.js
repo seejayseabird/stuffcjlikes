@@ -64,6 +64,7 @@ assert.strictEqual(lib.categoryFromHash("#boots", ["Watches", "Boots & Shoes", "
 assert.strictEqual(lib.categoryFromHash("#boots-shoes", ["Watches", "Boots & Shoes", "Clothing"]), "Boots & Shoes");
 const watches = lib.sortLinks(lib.filterByCategory(live, "Watches"));
 assert.deepStrictEqual(watches.map((x) => x.title), [
+  "Cartier Tank Basculante",
   "Hamilton Khaki Field Quartz 38mm",
   "Peanuts x Q Timex GMT 38mm Stainless Steel Bracelet Watch",
   "Timex Marlin Jet Quartz Chronograph 40mm Leather Strap Watch",
@@ -71,7 +72,8 @@ assert.deepStrictEqual(watches.map((x) => x.title), [
 ]);
 assert.ok(watches.every((item) => item.note && item.category === "Watches"));
 assert.ok(watches.filter((item) => item.title.includes("Timex")).every((item) => item.image));
-assert.ok(watches[0].image, "Hamilton should have a local product photo");
+assert.ok(watches[0].image, "Cartier should have a photo");
+assert.strictEqual(watches[1].note, "$445 at Hamilton");
 const boots = lib.sortLinks(lib.filterByCategory(live, "Boots & Shoes"));
 assert.deepStrictEqual(boots.map((x) => x.title), [
   "Alden Indy Boot D7913HC - Natural, Commando Sole",
@@ -87,6 +89,6 @@ assert.strictEqual(clothing[0].title, "Men's Organic Cotton Stretch Corduroy 5-P
 assert.strictEqual(clothing[0].note, "$60 at Quince");
 assert.ok(clothing[0].image);
 assert.strictEqual(clothing[0].category, "Clothing");
-assert.strictEqual(lib.sortLinks(live)[0].title, clothing[0].title, "newer date should lead All");
+assert.strictEqual(lib.sortLinks(live)[0].title, "Cartier Tank Basculante", "newest date should lead All");
 
 console.log("All sort and category tests passed.");
