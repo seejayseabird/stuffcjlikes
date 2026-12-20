@@ -79,12 +79,14 @@ assert.ok(watches[1].image, "Cartier should have a photo");
 assert.strictEqual(watches[2].note, "$445 at Hamilton");
 const boots = lib.sortLinks(lib.filterByCategory(live, "Boots & Shoes"));
 assert.deepStrictEqual(boots.map((x) => x.title), [
+  "Alden 563 Tassel Loafer in Color 8 Shell Cordovan",
   "Alden Indy Boot D7913HC - Natural, Commando Sole",
   "Rancourt Acadia Chukka - Natural Chromexcel",
   "Lucchese Sunset Roper Boot - Tan Goat",
   "Tecovas The Earl Roper Boot - Brown Ostrich Full Quill",
 ]);
-assert.strictEqual(boots[0].note, "$778 at The Shoe Mart");
+assert.strictEqual(boots[0].note, "$967 at Alden Madison");
+assert.strictEqual(boots[1].note, "$778 at The Shoe Mart");
 assert.ok(boots.every((item) => item.image && item.category === "Boots & Shoes"));
 const clothing = lib.sortLinks(lib.filterByCategory(live, "Clothing"));
 assert.strictEqual(clothing.length, 1);
@@ -92,6 +94,6 @@ assert.strictEqual(clothing[0].title, "Men's Organic Cotton Stretch Corduroy 5-P
 assert.strictEqual(clothing[0].note, "$60 at Quince");
 assert.ok(clothing[0].image);
 assert.strictEqual(clothing[0].category, "Clothing");
-assert.strictEqual(lib.sortLinks(live)[0].title, "Omega Seamaster Aqua Terra Ryder Cup", "newest/last-in-file should lead All");
+assert.strictEqual(lib.sortLinks(live)[0].title, "Alden 563 Tassel Loafer in Color 8 Shell Cordovan", "newest/last-in-file should lead All");
 
 console.log("All sort and category tests passed.");
